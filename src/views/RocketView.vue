@@ -17,13 +17,12 @@ watch(search, (val) => {
   console.log('SEARCH UPDATED:', val)
 })
 
-function onSelectRocket(name: string) {
-  return router.push({ name: 'detail rocket', params: { slug: name } })
+function onSelectRocket(id: string) {
+  return router.push({ name: 'detail rocket', params: { id: id } })
 }
 </script>
 
 <template>
-  <main>
     <div class="flex flex-col gap-5 w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <AddRocketModal :isOpen="isModalOpen" @close="isModalOpen = false" />
       <button
@@ -43,7 +42,7 @@ function onSelectRocket(name: string) {
         <div
           v-for="rocket in rockets"
           :key="rocket.id"
-          @click="onSelectRocket(rocket.name)"
+          @click="onSelectRocket(rocket.id)"
           class="group cursor-pointer bg-slate-800 border border-slate-700 rounded-lg overflow-hidden hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 transform hover:scale-105"
         >
           <div class="relative w-full h-64 bg-slate-900 overflow-hidden">
@@ -84,5 +83,4 @@ function onSelectRocket(name: string) {
         </div>
       </div>
     </div>
-  </main>
 </template>
